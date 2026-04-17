@@ -1,0 +1,13 @@
+Reflection
+
+1. What does `await` do? Why do we need it?
+
+- await pauses the execution of an async function until a promise is resolved. It allows code to run in a more readable, step-by-step manner without using complex callbacks. While waiting, it does not block the entire program, only the current async function. This helps manage asynchronous tasks more efficiently.
+
+2. What happens if the API is down? How does our code handle that?
+
+- If the API is down, the request made by your async function will fail and usually throw an error or return a rejected promise. When using await, this error can be caught using a try/catch block, allowing your code to handle the failure gracefully instead of crashing. You can then respond appropriately, such as showing an error message, retrying the request, or using fallback data. This ensures your application remains stable even when external services are unavailable.
+
+3. What's the difference between `try` and `catch`?
+
+- try is the block where you place code that might cause an error, while catch is the block that handles the error if one occurs. The try section runs first, and if something goes wrong, execution immediately jumps to catch. The catch block then receives the error and lets you respond to it, such as logging it or showing a message. Together, they help prevent your program from crashing when errors happen.
